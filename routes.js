@@ -4,7 +4,7 @@
 const routes=[
   {
     "id": "story",
-    "label": "Just tell me the story",
+    "label": "Explain it like I’m five",
     "short": "The story",
     "color": "#8a5b22",
     "soft": "#fff0d4",
@@ -53,61 +53,11 @@ const routes=[
     ]
   },
   {
-    "id": "erp",
-    "label": "Start with the ERP",
-    "short": "The ERP",
+    "id": "business",
+    "label": "I’m a business leader",
+    "short": "Business leadership",
     "color": "#9b4835",
     "soft": "#fbe7dc",
-    "desc": "You use an ERP, but what is happening behind the screen? Learn what keeps it working and what can go wrong.",
-    "steps": [
-      [
-        "conclusion",
-        "Open the black box",
-        "An enterprise resource planning system connects records of inventory, production, purchases and other activities. It uses rules and shared data to calculate what is available, what should be made and what needs replacing. A wrong or forgotten rule can produce a perfectly consistent but wrong recommendation. This is why maintenance matters."
-      ],
-      [
-        "execution",
-        "From plan to actual",
-        "Follow a real inventory movement. See the difference between planning a transaction, recording it and reconciling what happened."
-      ],
-      [
-        "governance",
-        "Rules and ownership",
-        "Safety stock, restricted materials, valuation and definitions are not magic. They must have owners, documented settings, version changes and checks."
-      ],
-      [
-        "replenishment",
-        "Keep it current",
-        "A good initial setting can become wrong when supply changes. Learn how actual observations can update estimates without rewriting history."
-      ],
-      [
-        "optimization",
-        "Check the calculations",
-        "See how the records and rules become a production recommendation, and why an output is only as trustworthy as its inputs."
-      ],
-      [
-        "enterprise",
-        "When systems fail",
-        "Consider hypothetical cases of inconsistent reporting and exceptions; ask how you would detect and correct configuration or process drift."
-      ],
-      [
-        "game",
-        "A concrete example",
-        "Return to the small procurement problem that makes the need for good master data easy to see."
-      ],
-      [
-        "mathematics",
-        "Under the hood",
-        "For those who want a deeper look, explore the number of choices the system can evaluate."
-      ]
-    ]
-  },
-  {
-    "id": "business",
-    "label": "Start with a business problem",
-    "short": "The business",
-    "color": "#984363",
-    "soft": "#f9e6ef",
     "desc": "Why do simple activities become complicated? When is engineering worth the investment, even if AI can solve today's problem?",
     "steps": [
       [
@@ -154,10 +104,10 @@ const routes=[
   },
   {
     "id": "money",
-    "label": "Start with the money",
-    "short": "The money",
-    "color": "#754b90",
-    "soft": "#f0e6f8",
+    "label": "I’m in finance",
+    "short": "Finance",
+    "color": "#984363",
+    "soft": "#f9e6ef",
     "desc": "How much value is in your inventory? What could you earn, what should you acquire next, and what would you sacrifice?",
     "steps": [
       [
@@ -203,62 +153,62 @@ const routes=[
     ]
   },
   {
-    "id": "game",
-    "label": "Start with the game",
-    "short": "Game design",
-    "color": "#365e9b",
-    "soft": "#e4edf9",
-    "desc": "What makes a resource-management game engaging? Explore discovery, scarcity, progression and the boundary between challenge and tedium.",
+    "id": "erp",
+    "label": "I’m in operations",
+    "short": "Operations",
+    "color": "#754b90",
+    "soft": "#f0e6f8",
+    "desc": "Learn how ERP systems support inventory, resource planning and production, and what happens when their underlying rules are wrong.",
     "steps": [
       [
-        "game",
-        "Why gathering matters",
-        "As a game designer, what makes an ingredient search satisfying rather than tedious? The garlic example exposes a tension between accessible resources, limited supply and repetitive collection. This is a design hypothesis, not evidence about the developers' intent or measured player engagement."
-      ],
-      [
-        "replenishment",
-        "Progression changes the economy",
-        "Unlocking a productive source can transform acquisition costs. Consider how changing access and scarcity create new strategic choices."
-      ],
-      [
-        "mathematics",
-        "How choices multiply",
-        "Combining ingredients creates a large possibility space. The design question is which discovery and decisions are rewarding to explore manually."
-      ],
-      [
-        "optimization",
-        "Strategy and automation",
-        "What happens when a tool solves the repeated search? Decide which complexity should remain part of the game and which work could be reduced."
+        "conclusion",
+        "Open the black box",
+        "An enterprise resource planning system connects records of inventory, production, purchases and other activities. It uses rules and shared data to calculate what is available, what should be made and what needs replacing. A wrong or forgotten rule can produce a perfectly consistent but wrong recommendation. This is why maintenance matters."
       ],
       [
         "execution",
-        "Interface friction",
-        "A picking list reduces repetitive inventory transfers. Consider whether a quality-of-life feature preserves meaningful choices."
+        "From plan to actual",
+        "Follow a real inventory movement. See the difference between planning a transaction, recording it and reconciling what happened."
       ],
       [
         "governance",
-        "Design rules",
-        "Explicit rules can support consistent mechanics and balancing; versioning helps explain why outcomes change."
+        "Rules and ownership",
+        "Safety stock, restricted materials, valuation and definitions are not magic. They must have owners, documented settings, version changes and checks."
       ],
       [
-        "conclusion",
-        "The design trade-off",
-        "Enterprise platforms usually reduce administrative complexity. Games may preserve selected complexity deliberately. Test which design choices actually improve engagement."
+        "replenishment",
+        "Keep it current",
+        "A good initial setting can become wrong when supply changes. Learn how actual observations can update estimates without rewriting history."
+      ],
+      [
+        "optimization",
+        "Check the calculations",
+        "See how the records and rules become a production recommendation, and why an output is only as trustworthy as its inputs."
       ],
       [
         "enterprise",
-        "Beyond the game",
-        "Compare the same resource and decision problems in business. Other games and alternative design patterns remain a future study."
+        "When systems fail",
+        "Consider hypothetical cases of inconsistent reporting and exceptions; ask how you would detect and correct configuration or process drift."
+      ],
+      [
+        "game",
+        "A concrete example",
+        "Return to the small procurement problem that makes the need for good master data easy to see."
+      ],
+      [
+        "mathematics",
+        "Under the hood",
+        "For those who want a deeper look, explore the number of choices the system can evaluate."
       ]
     ]
   },
   {
     "id": "math",
-    "label": "Start with the math",
-    "short": "The math",
-    "color": "#24675a",
-    "soft": "#e0f1e7",
-    "desc": "Make combinatorics and optimization useful in everyday decisions, and learn to explain their value without intimidating the audience.",
+    "label": "I’m in engineering",
+    "short": "Engineering",
+    "color": "#365e9b",
+    "soft": "#e4edf9",
+    "desc": "Explore how combinatorics and optimization solve real problems, and learn to explain their value to other people.",
     "steps": [
       [
         "mathematics",
@@ -299,6 +249,56 @@ const routes=[
         "game",
         "Return to intuition",
         "Finish with a tiny example: the cost of gathering garlic. A good explanation can start here even when the mathematics is sophisticated."
+      ]
+    ]
+  },
+  {
+    "id": "game",
+    "label": "I’m a gamer",
+    "short": "Game design",
+    "color": "#24675a",
+    "soft": "#e0f1e7",
+    "desc": "Explore what makes games engaging, from discovery and progression to resource management and repetitive work.",
+    "steps": [
+      [
+        "game",
+        "Why gathering matters",
+        "As a game designer, what makes an ingredient search satisfying rather than tedious? The garlic example exposes a tension between accessible resources, limited supply and repetitive collection. This is a design hypothesis, not evidence about the developers' intent or measured player engagement."
+      ],
+      [
+        "replenishment",
+        "Progression changes the economy",
+        "Unlocking a productive source can transform acquisition costs. Consider how changing access and scarcity create new strategic choices."
+      ],
+      [
+        "mathematics",
+        "How choices multiply",
+        "Combining ingredients creates a large possibility space. The design question is which discovery and decisions are rewarding to explore manually."
+      ],
+      [
+        "optimization",
+        "Strategy and automation",
+        "What happens when a tool solves the repeated search? Decide which complexity should remain part of the game and which work could be reduced."
+      ],
+      [
+        "execution",
+        "Interface friction",
+        "A picking list reduces repetitive inventory transfers. Consider whether a quality-of-life feature preserves meaningful choices."
+      ],
+      [
+        "governance",
+        "Design rules",
+        "Explicit rules can support consistent mechanics and balancing; versioning helps explain why outcomes change."
+      ],
+      [
+        "conclusion",
+        "The design trade-off",
+        "Enterprise platforms usually reduce administrative complexity. Games may preserve selected complexity deliberately. Test which design choices actually improve engagement."
+      ],
+      [
+        "enterprise",
+        "Beyond the game",
+        "Compare the same resource and decision problems in business. Other games and alternative design patterns remain a future study."
       ]
     ]
   }
