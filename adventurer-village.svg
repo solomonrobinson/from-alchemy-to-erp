@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" role="img" aria-labelledby="title desc">
+<title id="title">An adventurer collecting herbs in a village</title><desc id="desc">A small traveler with a basket of garlic stands beside a cottage, growing herbs and a potion bottle.</desc>
+<rect width="480" height="310" rx="18" fill="#f5ecd7"/>
+<circle cx="399" cy="57" r="25" fill="#e9bd72"/>
+<path d="M0 168Q100 87 192 163T345 152T480 163V310H0Z" fill="#dbe1c3"/>
+<path d="M0 211Q115 175 235 214T480 198V310H0Z" fill="#a9be96"/>
+<path d="M0 278Q165 221 480 255V310H0Z" fill="#e6cf9f"/>
+<g stroke="#574234" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M26 122 112 47 203 122Z" fill="#b86448"/><path d="M40 122H189V229H40Z" fill="#d9ad6d"/>
+<path d="M91 229V161Q114 141 137 161V229" fill="#82573e"/><circle cx="128" cy="197" r="3" fill="#d9ad6d"/>
+<rect x="53" y="143" width="27" height="32" rx="2" fill="#f8d37b"/><path d="M66 143V175M53 159H80" fill="none"/>
+<rect x="149" y="143" width="27" height="32" rx="2" fill="#f8d37b"/><path d="M162 143V175M149 159H176" fill="none"/>
+<path d="M154 82V41H174V99" fill="#927769"/>
+<path d="M234 224Q266 226 292 224L283 246H243Z" fill="#a47b4e"/><path d="M244 224Q236 189 264 189Q292 189 284 224" fill="none" stroke-width="5"/>
+<g fill="#fff1d0"><path d="M240 224Q231 213 246 202Q260 212 251 225Z"/><path d="M255 219Q246 206 262 196Q277 206 269 220Z"/><path d="M270 224Q261 213 277 203Q292 212 285 225Z"/></g>
+<g fill="none" stroke-width="1.5"><path d="M246 202L248 192M262 196L264 185M277 203L279 193M245 207Q241 215 245 221M261 202Q257 210 261 217M276 209Q272 216 276 221"/></g>
+<path d="M306 147L340 141 367 162 370 213 304 213 294 166Z" fill="#76947a"/>
+<path d="M310 210L306 235H326L332 210M347 210L351 235H373L364 210" fill="#937252"/>
+<circle cx="336" cy="125" r="29" fill="#efc59d"/>
+<path d="M302 120Q301 87 335 84Q371 90 370 122L353 112 320 113Z" fill="#467370"/><path d="M300 119Q334 130 373 118" fill="none" stroke="#467370" stroke-width="8"/>
+<circle cx="326" cy="130" r="2.6" fill="#574234" stroke="none"/><circle cx="346" cy="130" r="2.6" fill="#574234" stroke="none"/>
+<path d="M330 140Q337 146 343 140M314 156L357 207" fill="none"/>
+<path d="M300 163L276 189M365 166L387 178" stroke="#76947a" stroke-width="11" fill="none"/>
+<path d="M394 172V185Q377 198 380 213Q396 225 412 213Q416 198 405 185V172Z" fill="#c0d5ac"/>
+<path d="M385 204Q396 199 407 204V212Q396 220 385 212Z" fill="#d4a45f" stroke="none"/>
+<rect x="391" y="166" width="17" height="8" rx="1" fill="#937252"/>
+<g fill="none" stroke="#658264"><path d="M17 244Q20 224 28 219M17 244L9 233M212 250Q215 231 224 223M212 250L205 239M438 241Q442 221 451 215M438 241L430 229"/></g>
+</g></svg>

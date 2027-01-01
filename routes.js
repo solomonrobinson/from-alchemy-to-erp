@@ -1,0 +1,328 @@
+/* Shared reading paths. Chapter content remains in its original HTML files. */
+(function(){
+"use strict";
+const routes=[
+  {
+    "id": "story",
+    "label": "Just tell me the story",
+    "short": "The story",
+    "color": "#8a5b22",
+    "soft": "#fff0d4",
+    "desc": "Follow the experiment from the beginning. No background in games, business or mathematics is needed.",
+    "steps": [
+      [
+        "game",
+        "The garlic problem",
+        "I only wanted to make some potions. Start with a small, familiar problem: finding enough of an ingredient I use every day."
+      ],
+      [
+        "replenishment",
+        "Finding more",
+        "A little garlic is easy to find. What changes when I need much more?"
+      ],
+      [
+        "optimization",
+        "A better plan",
+        "Once I know I cannot simply collect everything, I ask an AI to help me choose what to make."
+      ],
+      [
+        "execution",
+        "Making potions",
+        "A recommendation is not yet a result. Follow what actually happened when I used the plan."
+      ],
+      [
+        "governance",
+        "Remembering the rules",
+        "Next time I ask, how do I make sure the same rules and constraints are remembered?"
+      ],
+      [
+        "enterprise",
+        "The business connection",
+        "Recognize the same problem in a familiar workplace, without needing to know the technical machinery."
+      ],
+      [
+        "conclusion",
+        "Why systems exist",
+        "Now we can distinguish solving a calculation from making an operation repeatable."
+      ],
+      [
+        "mathematics",
+        "The math behind it",
+        "If you want to see why the search was so large, the mathematics is here. You already understand the problem it explains."
+      ]
+    ]
+  },
+  {
+    "id": "erp",
+    "label": "Start with the ERP",
+    "short": "The ERP",
+    "color": "#9b4835",
+    "soft": "#fbe7dc",
+    "desc": "You use an ERP, but what is happening behind the screen? Learn what keeps it working and what can go wrong.",
+    "steps": [
+      [
+        "conclusion",
+        "Open the black box",
+        "An enterprise resource planning system connects records of inventory, production, purchases and other activities. It uses rules and shared data to calculate what is available, what should be made and what needs replacing. A wrong or forgotten rule can produce a perfectly consistent but wrong recommendation. This is why maintenance matters."
+      ],
+      [
+        "execution",
+        "From plan to actual",
+        "Follow a real inventory movement. See the difference between planning a transaction, recording it and reconciling what happened."
+      ],
+      [
+        "governance",
+        "Rules and ownership",
+        "Safety stock, restricted materials, valuation and definitions are not magic. They must have owners, documented settings, version changes and checks."
+      ],
+      [
+        "replenishment",
+        "Keep it current",
+        "A good initial setting can become wrong when supply changes. Learn how actual observations can update estimates without rewriting history."
+      ],
+      [
+        "optimization",
+        "Check the calculations",
+        "See how the records and rules become a production recommendation, and why an output is only as trustworthy as its inputs."
+      ],
+      [
+        "enterprise",
+        "When systems fail",
+        "Consider hypothetical cases of inconsistent reporting and exceptions; ask how you would detect and correct configuration or process drift."
+      ],
+      [
+        "game",
+        "A concrete example",
+        "Return to the small procurement problem that makes the need for good master data easy to see."
+      ],
+      [
+        "mathematics",
+        "Under the hood",
+        "For those who want a deeper look, explore the number of choices the system can evaluate."
+      ]
+    ]
+  },
+  {
+    "id": "business",
+    "label": "Start with a business problem",
+    "short": "The business",
+    "color": "#984363",
+    "soft": "#f9e6ef",
+    "desc": "Why do simple activities become complicated? When is engineering worth the investment, even if AI can solve today's problem?",
+    "steps": [
+      [
+        "enterprise",
+        "The deceptively simple request",
+        "Imagine asking for a reliable monthly number or a production plan. The first answer can be quick, yet hidden rules, exceptions and repeated decisions make the operation risky. What would justify investing in engineering rather than doing this by hand or asking AI each time?"
+      ],
+      [
+        "conclusion",
+        "When a platform pays off",
+        "Separate the cost of a single calculation from the cost of maintaining consistent, auditable decisions over time."
+      ],
+      [
+        "governance",
+        "Expose the rules",
+        "If the business does not agree on its definitions, more code alone cannot resolve the disagreement. Make the decision rules visible."
+      ],
+      [
+        "execution",
+        "Measure the operation",
+        "See how a recommendation reduces material handling and how recording actual execution makes the outcome verifiable."
+      ],
+      [
+        "optimization",
+        "What AI can do",
+        "Examine the one-time analytical solution. Engineering is not automatically necessary for every individual calculation."
+      ],
+      [
+        "replenishment",
+        "Why rules change",
+        "Acquisition constraints evolve, so a repeated process needs controlled updates rather than blind repetition."
+      ],
+      [
+        "game",
+        "A small-scale example",
+        "Explore the same operational bottleneck in a setting where the entire problem is visible."
+      ],
+      [
+        "mathematics",
+        "Optional technical depth",
+        "See the scale of manual search, and when it is worth delegating that work to a computational method."
+      ]
+    ]
+  },
+  {
+    "id": "money",
+    "label": "Start with the money",
+    "short": "The money",
+    "color": "#754b90",
+    "soft": "#f0e6f8",
+    "desc": "How much value is in your inventory? What could you earn, what should you acquire next, and what would you sacrifice?",
+    "steps": [
+      [
+        "optimization",
+        "Value in the inventory",
+        "A board wants to know how much value inventory can generate and what limits that amount. The experiment models relative sale-value potential under constraints, not actual yearly cash or profit. It is a first step toward a defensible forecast; realized sales, costs, demand and capacity must still be measured."
+      ],
+      [
+        "replenishment",
+        "Procure for value",
+        "Which resources should be acquired next? Compare additional sale potential with the time, cost and competing uses involved in replenishment."
+      ],
+      [
+        "execution",
+        "Forecast versus actual",
+        "Distinguish what a plan says we could make from actual production, and ultimately from realized receipts. Do not count stock as cash."
+      ],
+      [
+        "governance",
+        "Protect other objectives",
+        "Safety stock and personal or internal demand limit monetization. Make those trade-offs explicit so an attractive total does not conceal a costly sacrifice."
+      ],
+      [
+        "conclusion",
+        "Repeatable forecasts",
+        "A recurring forecast requires reliable data, versioned assumptions, actual results and a consistent process for updating them."
+      ],
+      [
+        "enterprise",
+        "Explain the financial impact",
+        "Consider how leaders can ask for consistent methods, reconciliation and transparent exceptions instead of accepting unexplained totals."
+      ],
+      [
+        "game",
+        "The cost of garlic",
+        "A material may be cheap in small quantities and expensive to collect in bulk. This is a useful intuition for opportunity cost."
+      ],
+      [
+        "mathematics",
+        "The value frontier",
+        "Explore the search space underlying the model. A highest-value recipe does not necessarily produce the highest-value total plan."
+      ]
+    ]
+  },
+  {
+    "id": "game",
+    "label": "Start with the game",
+    "short": "Game design",
+    "color": "#365e9b",
+    "soft": "#e4edf9",
+    "desc": "What makes a resource-management game engaging? Explore discovery, scarcity, progression and the boundary between challenge and tedium.",
+    "steps": [
+      [
+        "game",
+        "Why gathering matters",
+        "As a game designer, what makes an ingredient search satisfying rather than tedious? The garlic example exposes a tension between accessible resources, limited supply and repetitive collection. This is a design hypothesis, not evidence about the developers' intent or measured player engagement."
+      ],
+      [
+        "replenishment",
+        "Progression changes the economy",
+        "Unlocking a productive source can transform acquisition costs. Consider how changing access and scarcity create new strategic choices."
+      ],
+      [
+        "mathematics",
+        "How choices multiply",
+        "Combining ingredients creates a large possibility space. The design question is which discovery and decisions are rewarding to explore manually."
+      ],
+      [
+        "optimization",
+        "Strategy and automation",
+        "What happens when a tool solves the repeated search? Decide which complexity should remain part of the game and which work could be reduced."
+      ],
+      [
+        "execution",
+        "Interface friction",
+        "A picking list reduces repetitive inventory transfers. Consider whether a quality-of-life feature preserves meaningful choices."
+      ],
+      [
+        "governance",
+        "Design rules",
+        "Explicit rules can support consistent mechanics and balancing; versioning helps explain why outcomes change."
+      ],
+      [
+        "conclusion",
+        "The design trade-off",
+        "Enterprise platforms usually reduce administrative complexity. Games may preserve selected complexity deliberately. Test which design choices actually improve engagement."
+      ],
+      [
+        "enterprise",
+        "Beyond the game",
+        "Compare the same resource and decision problems in business. Other games and alternative design patterns remain a future study."
+      ]
+    ]
+  },
+  {
+    "id": "math",
+    "label": "Start with the math",
+    "short": "The math",
+    "color": "#24675a",
+    "soft": "#e0f1e7",
+    "desc": "Make combinatorics and optimization useful in everyday decisions, and learn to explain their value without intimidating the audience.",
+    "steps": [
+      [
+        "mathematics",
+        "Why combinations matter",
+        "You enjoy mathematics and want to know where it helps. Start with an everyday problem whose choices grow far beyond what a person can reliably enumerate."
+      ],
+      [
+        "optimization",
+        "Make a useful model",
+        "Translate human requirements into constraints and an objective, then evaluate complete production plans rather than greedy individual choices."
+      ],
+      [
+        "execution",
+        "Test against reality",
+        "A mathematical answer matters when it changes actual decisions. Compare planned and observed activity while preserving the distinction between model value and actual results."
+      ],
+      [
+        "governance",
+        "Explain assumptions",
+        "A nontechnical stakeholder needs to understand what a constraint protects and how it was approved, without having to read a solver formulation."
+      ],
+      [
+        "replenishment",
+        "Update the model",
+        "Learn why changing acquisition costs motivate longitudinal data collection and controlled parameter revision."
+      ],
+      [
+        "conclusion",
+        "Communicate the limits",
+        "Explain what a successful calculation solves and what it does not solve: repeatability, changing rules and operational governance."
+      ],
+      [
+        "enterprise",
+        "Translate to business",
+        "Use the analogous business scenarios to practice explaining why the model is useful in ordinary language."
+      ],
+      [
+        "game",
+        "Return to intuition",
+        "Finish with a tiny example: the cost of gathering garlic. A good explanation can start here even when the mathematics is sophisticated."
+      ]
+    ]
+  }
+];
+const page=location.pathname.split("/").pop().replace(/\.html$/,"");
+const param=new URLSearchParams(location.search).get("route");
+const route=routes.find(r=>r.id===param)||routes[0];
+const main=document.querySelector("main");
+if(!main||page==="index"||!page)return;
+const steps=route.steps;const pos=steps.findIndex(s=>s[0]===page);
+const href=(id)=>id+".html?route="+encodeURIComponent(route.id);
+function el(tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt)node.textContent=txt;return node;}
+function a(txt,url,cls){const node=el("a",cls,txt);node.href=url;return node;}
+const oldHeader=document.querySelector("header nav");if(oldHeader){oldHeader.replaceChildren(a("Choose a reading path","index.html"),a("All chapters",href("review")));}
+const footerLink=document.querySelector('footer a[href="review.html"]');if(footerLink)footerLink.href=href("review");
+// Keep cross-links inside the selected journey. Data downloads and external links stay unchanged.
+for(const link of main.querySelectorAll("a[href]")){const url=link.getAttribute("href");if(/^[a-z]+\.html$/.test(url)&&url!=="index.html")link.href=href(url.replace(".html",""));}
+const colors=node=>{node.style.setProperty("--journey-color",route.color);node.style.setProperty("--journey-soft",route.soft);};
+if(pos>=0){const intro=el("aside","journey-context");colors(intro);intro.setAttribute("aria-label","Reading path context");intro.append(el("p","journey-kicker",route.short+" · "+(pos+1)+" of "+steps.length),el("h2","journey-heading",steps[pos][1]),el("p","journey-explanation",steps[pos][2]));main.prepend(intro);}
+const nav=el("nav","journey-lane");nav.setAttribute("aria-label","Your storytelling path");colors(nav);
+const top=el("div","journey-lane-top");top.append(el("h2","journey-lane-title",route.short+": your reading path"),a("Switch paths","index.html","journey-switch"));nav.append(top);
+const list=el("ol","journey-steps");steps.forEach((step,i)=>{const li=el("li","journey-step");const link=a(step[1],href(step[0]));if(i===pos){link.setAttribute("aria-current","step");li.classList.add("current");}if(i<pos)li.classList.add("earlier");li.append(link);list.append(li);});nav.append(list);
+const controls=el("div","journey-controls");if(pos>0)controls.append(a("← "+steps[pos-1][1],href(steps[pos-1][0]),"journey-back"));else controls.append(a("← Choose a path","index.html","journey-back"));
+if(pos<steps.length-1){const next=steps[Math.max(0,pos+1)];controls.append(a("Next: "+next[1]+" →",href(next[0]),"journey-next"));}else controls.append(a("Explore another perspective →","index.html","journey-next"));
+nav.append(controls);if(pos>=0&&pos<steps.length-1){nav.append(el("p","journey-bridge",steps[pos+1][2]));}
+const oldPagination=main.querySelector(".pagination");if(oldPagination){oldPagination.replaceWith(nav);}else main.append(nav);
+})();
