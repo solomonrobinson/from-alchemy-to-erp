@@ -7,7 +7,7 @@ const routes=[
     "label": "Explain it like I’m five",
     "short": "The story",
     "color": "#8a5b22",
-    "soft": "#fff0d4",
+    "soft": "#f9e8c9",
     "desc": "Follow the experiment from the beginning. No background in games, business or mathematics is needed.",
     "steps": [
       [
@@ -57,7 +57,7 @@ const routes=[
     "label": "I’m a business leader",
     "short": "Business leadership",
     "color": "#9b4835",
-    "soft": "#fbe7dc",
+    "soft": "#f6ded3",
     "desc": "Why do simple activities become complicated? When is engineering worth the investment, even if AI can solve today's problem?",
     "steps": [
       [
@@ -107,7 +107,7 @@ const routes=[
     "label": "I’m in finance",
     "short": "Finance",
     "color": "#984363",
-    "soft": "#f9e6ef",
+    "soft": "#f3dce8",
     "desc": "How much value is in your inventory? What could you earn, what should you acquire next, and what would you sacrifice?",
     "steps": [
       [
@@ -157,7 +157,7 @@ const routes=[
     "label": "I’m in operations",
     "short": "Operations",
     "color": "#754b90",
-    "soft": "#f0e6f8",
+    "soft": "#e9dff2",
     "desc": "Learn how ERP systems support inventory, resource planning and production, and what happens when their underlying rules are wrong.",
     "steps": [
       [
@@ -207,7 +207,7 @@ const routes=[
     "label": "I’m in engineering",
     "short": "Engineering",
     "color": "#365e9b",
-    "soft": "#e4edf9",
+    "soft": "#dbe6f4",
     "desc": "Explore how combinatorics and optimization solve real problems, and learn to explain their value to other people.",
     "steps": [
       [
@@ -257,7 +257,7 @@ const routes=[
     "label": "I’m a gamer",
     "short": "Game design",
     "color": "#24675a",
-    "soft": "#e0f1e7",
+    "soft": "#d7ebdf",
     "desc": "Explore what makes games engaging, from discovery and progression to resource management and repetitive work.",
     "steps": [
       [
