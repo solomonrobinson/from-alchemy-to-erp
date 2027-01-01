@@ -301,6 +301,11 @@ const routes=[
     "desc": "Explore how combinatorics and optimization solve real problems, and learn to explain their value to other people.",
     "steps": [
       [
+        "engineers",
+        "Apparently, it is all done",
+        "A one-shot AI demonstration is celebrated; the team still has to turn it into a reliable system."
+      ],
+      [
         "mathematics",
         "Why combinations matter",
         "You enjoy mathematics and want to know where it helps. Start with an everyday problem whose choices grow far beyond what a person can reliably enumerate."
@@ -395,7 +400,7 @@ const routes=[
 ];
 const page=location.pathname.split("/").pop().replace(/\.html$/,"");
 const param=new URLSearchParams(location.search).get("route");
-const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({founder:"business",executive:"business",operations:"erp",financeworkbook:"money"})[page])||routes[0];
+const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({founder:"business",executive:"business",operations:"erp",financeworkbook:"money",engineers:"math"})[page])||routes[0];
 const main=document.querySelector("main");
 if(!main||page==="index"||!page)return;
 document.body.classList.toggle("story-route",route.id==="story");
