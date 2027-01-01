@@ -394,6 +394,7 @@ const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({executive:"bus
 const main=document.querySelector("main");
 if(!main||page==="index"||!page)return;
 document.body.classList.toggle("story-route",route.id==="story");
+if(page==="optimization"){const tech=route.id==="math"||route.id==="erp";document.body.classList.toggle("optimization-technical",tech);const details=document.querySelector(".optimization-analysis");if(details)details.open=tech;}
 const steps=route.steps;const pos=steps.findIndex(s=>s[0]===page);
 const href=(id)=>id+".html?route="+encodeURIComponent(route.id);
 function el(tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt)node.textContent=txt;return node;}
