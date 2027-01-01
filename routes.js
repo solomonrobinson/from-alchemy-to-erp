@@ -388,17 +388,18 @@ const steps=route.steps;const pos=steps.findIndex(s=>s[0]===page);
 const href=(id)=>id+".html?route="+encodeURIComponent(route.id);
 function el(tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt)node.textContent=txt;return node;}
 function a(txt,url,cls){const node=el("a",cls,txt);node.href=url;return node;}
-const oldHeader=document.querySelector("header nav");if(oldHeader){oldHeader.replaceChildren(a("Choose a reading path","index.html"),a("All chapters",href("review")));}
+const oldHeader=document.querySelector("header nav");if(oldHeader){oldHeader.replaceChildren(a("All chapters",href("review")));}
 const footerLink=document.querySelector('footer a[href="review.html"]');if(footerLink)footerLink.href=href("review");
 // Keep cross-links inside the selected journey. Data downloads and external links stay unchanged.
 for(const link of main.querySelectorAll("a[href]")){const url=link.getAttribute("href");if(/^[a-z]+\.html$/.test(url)&&url!=="index.html")link.href=href(url.replace(".html",""));}
 const colors=node=>{node.style.setProperty("--journey-color",route.color);node.style.setProperty("--journey-soft",route.soft);};
 if(pos>=0){const intro=el("aside","journey-context");colors(intro);intro.setAttribute("aria-label","Reading path context");intro.append(el("p","journey-kicker",route.short+" · "+(pos+1)+" of "+steps.length),el("h2","journey-heading",steps[pos][1]),el("p","journey-explanation",steps[pos][2]));main.prepend(intro);}
 const nav=el("nav","journey-lane");nav.setAttribute("aria-label","Your storytelling path");colors(nav);
-const top=el("div","journey-lane-top");top.append(el("h2","journey-lane-title",route.short+": your reading path"),a("Switch paths","index.html","journey-switch"));nav.append(top);
+const top=el("div","journey-lane-top");top.append(el("h2","journey-lane-title",route.short+": your reading path"));nav.append(top);
 const list=el("ol","journey-steps");steps.forEach((step,i)=>{const li=el("li","journey-step");const link=a(step[1],href(step[0]));if(i===pos){link.setAttribute("aria-current","step");li.classList.add("current");}if(i<pos)li.classList.add("earlier");li.append(link);list.append(li);});nav.append(list);
-const controls=el("div","journey-controls");if(pos>0)controls.append(a("← "+steps[pos-1][1],href(steps[pos-1][0]),"journey-back"));else controls.append(a("← Choose a path","index.html","journey-back"));
-if(pos<steps.length-1){const next=steps[Math.max(0,pos+1)];controls.append(a("Next: "+next[1]+" →",href(next[0]),"journey-next"));}else controls.append(a("Explore another perspective →","index.html","journey-next"));
-nav.append(controls);if(pos>=0&&pos<steps.length-1){nav.append(el("p","journey-bridge",steps[pos+1][2]));}
+const controls=el("div","journey-controls");if(pos>0)controls.append(a("← "+steps[pos-1][1],href(steps[pos-1][0]),"journey-back"));
+if(pos<steps.length-1){const next=steps[Math.max(0,pos+1)];controls.append(a("Next: "+next[1]+" →",href(next[0]),"journey-next"));}
+if(controls.childElementCount){const advance=el("div","journey-advance");colors(advance);advance.setAttribute("aria-label","Previous and next chapters");advance.append(controls);if(pos>=0&&pos<steps.length-1)advance.append(el("p","journey-bridge",steps[pos+1][2]));nav.prepend(advance);}
+const switchRow=el("div","journey-switch-row");switchRow.append(a("Switch paths","index.html","journey-switch"));nav.append(switchRow);
 const oldPagination=main.querySelector(".pagination");if(oldPagination){oldPagination.replaceWith(nav);}else main.append(nav);
 })();
