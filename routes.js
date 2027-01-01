@@ -112,13 +112,13 @@ const routes=[
       ],
       [
         "executive",
-        "The boss has solved everything",
-        "Now look at the same kind of problem from the team's point of view, when a one-time solution looks like a permanent fix."
+        "Why isn't anyone excited?",
+        "You've found a shortcut and expected everyone to be relieved. Why did your team react differently?"
       ],
       [
         "operations",
-        "The emergency meeting",
-        "The team must explain the invisible work of making a process reliable."
+        "What was my team worrying about?",
+        "A trusted colleague explains why your one-time answer and the team's ongoing responsibility aren't the same thing."
       ],
       [
         "screens",
@@ -128,7 +128,7 @@ const routes=[
       [
         "financeworkbook",
         "The 50-step spreadsheet",
-        "What happens when a monthly process depends on one indispensable person?"
+        "You're accountable for the business. How do you preserve your finance team's expertise without depending on one person?"
       ],
       [
         "enterprise",
