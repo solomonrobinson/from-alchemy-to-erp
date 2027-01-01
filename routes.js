@@ -400,18 +400,21 @@ const steps=route.steps;const pos=steps.findIndex(s=>s[0]===page);
 const href=(id)=>id+".html?route="+encodeURIComponent(route.id);
 function el(tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt)node.textContent=txt;return node;}
 function a(txt,url,cls){const node=el("a",cls,txt);node.href=url;return node;}
-const oldHeader=document.querySelector("header nav");if(oldHeader){oldHeader.replaceChildren(a("All chapters",href("review")));}
 const footerLink=document.querySelector('footer a[href="review.html"]');if(footerLink)footerLink.href=href("review");
 // Keep cross-links inside the selected journey. Data downloads and external links stay unchanged.
 for(const link of main.querySelectorAll("a[href]")){const url=link.getAttribute("href");if(/^[a-z]+\.html$/.test(url)&&url!=="index.html")link.href=href(url.replace(".html",""));}
 const colors=node=>{node.style.setProperty("--journey-color",route.color);node.style.setProperty("--journey-soft",route.soft);};
-if(pos>=0){const intro=el("aside","journey-context");colors(intro);intro.setAttribute("aria-label","Reading path context");intro.append(el("p","journey-kicker",route.short+(route.id==="story"?"":" · WIP")+" · "+(pos+1)+" of "+steps.length),el("h2","journey-heading",steps[pos][1]),el("p","journey-explanation",steps[pos][2]));main.prepend(intro);}
-const nav=el("nav","journey-lane");nav.setAttribute("aria-label","Your storytelling path");colors(nav);
-const top=el("div","journey-lane-top");top.append(el("h2","journey-lane-title",route.short+(route.id==="story"?"":" (WIP)")+": your reading path"));nav.append(top);
-const list=el("ol","journey-steps");steps.forEach((step,i)=>{const li=el("li","journey-step");const link=a(step[1],href(step[0]));if(i===pos){link.setAttribute("aria-current","step");li.classList.add("current");}if(i<pos)li.classList.add("earlier");li.append(link);list.append(li);});nav.append(list);
+if(pos>=0){
+ const strip=el("nav","chapter-strip");strip.setAttribute("aria-label","Chapter progress and navigation");colors(strip);
+ const head=el("div","chapter-strip-head");head.append(el("p","chapter-strip-heading",route.short+(route.id==="story"?"":" · WIP")+" · "+steps[pos][1]),el("span","chapter-position",(pos+1)+" of "+steps.length));strip.append(head);
+ const dots=el("ol","chapter-dots");steps.forEach((step,i)=>{const li=el("li",i<pos?"earlier":"");const link=a(String(i+1),href(step[0]));link.dataset.label=step[1];link.setAttribute("aria-label","Chapter "+(i+1)+": "+step[1]);if(i===pos)link.setAttribute("aria-current","step");li.append(link);dots.append(li);});strip.append(dots);
+ const intro=el("div","chapter-intro");const art=el("img","chapter-guide-art");art.src="adventurer-village.svg";art.alt="";art.width=48;art.height=37;intro.append(art,el("p","",steps[pos][2]));strip.append(intro);const context=el("details","chapter-strip-context");const summary=el("summary","","Chapter list");context.append(summary);
+ const names=el("ol","chapter-name-list");steps.forEach((s,i)=>{const li=el("li");const link=a(s[1],href(s[0]));if(i===pos)link.setAttribute("aria-current","step");li.append(link);names.append(li);});context.append(names);strip.append(context);main.prepend(strip);
+}
+const nav=el("nav","chapter-footer");nav.setAttribute("aria-label","Continue reading or switch paths");colors(nav);
 const controls=el("div","journey-controls");if(pos>0)controls.append(a("← "+steps[pos-1][1],href(steps[pos-1][0]),"journey-back"));
 if(pos<steps.length-1){const next=steps[Math.max(0,pos+1)];controls.append(a("Next: "+next[1]+" →",href(next[0]),"journey-next"));}
-if(controls.childElementCount){const advance=el("div","journey-advance");colors(advance);advance.setAttribute("aria-label","Previous and next chapters");advance.append(controls);if(pos>=0&&pos<steps.length-1)advance.append(el("p","journey-bridge",steps[pos+1][2]));nav.prepend(advance);}
+if(controls.childElementCount){const advance=el("div","journey-advance");colors(advance);advance.setAttribute("aria-label","Previous and next chapters");advance.append(controls);nav.prepend(advance);}
 const switchRow=el("div","journey-switch-row");switchRow.append(a("Switch paths","index.html","journey-switch"));nav.append(switchRow);
 const oldPagination=main.querySelector(".pagination");if(oldPagination){oldPagination.replaceWith(nav);}else main.append(nav);
 })();
