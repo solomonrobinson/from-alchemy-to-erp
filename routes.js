@@ -181,9 +181,9 @@ const routes=[
     "desc": "How much value is in your inventory? What could you earn, what should you acquire next, and what would you sacrifice?",
     "steps": [
       [
-        "financeworkbook",
-        "The 50-step spreadsheet",
-        "What happens when a monthly process depends on one indispensable person?"
+        "financeburden",
+        "What have I done?",
+        "You are accountable for the numbers, but the spreadsheet you built now consumes your job."
       ],
       [
         "optimization",
@@ -400,7 +400,7 @@ const routes=[
 ];
 const page=location.pathname.split("/").pop().replace(/\.html$/,"");
 const param=new URLSearchParams(location.search).get("route");
-const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({founder:"business",executive:"business",operations:"erp",financeworkbook:"money",engineers:"math"})[page])||routes[0];
+const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({founder:"business",executive:"business",operations:"erp",financeworkbook:"money",financeburden:"money",engineers:"math"})[page])||routes[0];
 const main=document.querySelector("main");
 if(!main||page==="index"||!page)return;
 document.body.classList.toggle("story-route",route.id==="story");
