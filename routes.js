@@ -346,9 +346,14 @@ const routes=[
     "desc": "Explore what makes games engaging, from discovery and progression to resource management and repetitive work.",
     "steps": [
       [
+        "gamerstart",
+        "Games and business platforms",
+        "The challenges inside games often resemble work that enterprise systems make easier. What should a designer leave for the player to discover?"
+      ],
+      [
         "game",
         "Why gathering matters",
-        "As a game designer, what makes an ingredient search satisfying rather than tedious? The garlic example exposes a tension between accessible resources, limited supply and repetitive collection. This is a design hypothesis, not evidence about the developers' intent or measured player engagement."
+        "Explore a real inventory problem: why ingredient gathering is satisfying at first, then becomes tedious."
       ],
       [
         "replenishment",
@@ -390,7 +395,7 @@ const routes=[
 ];
 const page=location.pathname.split("/").pop().replace(/\.html$/,"");
 const param=new URLSearchParams(location.search).get("route");
-const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({founder:"business",executive:"business",operations:"erp",financeworkbook:"money",financeburden:"money",engineers:"math",operationsstart:"erp"})[page])||routes[0];
+const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({founder:"business",executive:"business",operations:"erp",financeworkbook:"money",financeburden:"money",engineers:"math",operationsstart:"erp",gamerstart:"game"})[page])||routes[0];
 const main=document.querySelector("main");
 if(!main||page==="index"||!page)return;
 document.body.classList.toggle("story-route",route.id==="story");
@@ -405,13 +410,14 @@ const footerLink=document.querySelector('footer a[href="review.html"]');if(foote
 for(const link of main.querySelectorAll("a[href]")){const url=link.getAttribute("href");if(/^[a-z]+\.html$/.test(url)&&url!=="index.html")link.href=href(url.replace(".html",""));}
 const colors=node=>{node.style.setProperty("--journey-color",route.color);node.style.setProperty("--journey-soft",route.soft);};
 if(pos>=0){
- const strip=el("nav","chapter-strip");strip.setAttribute("aria-label","Chapter progress and navigation");colors(strip);
- const head=el("div","chapter-strip-head");head.append(el("p","chapter-strip-heading",route.short+(route.id==="story"?"":" · WIP")+" · "+steps[pos][1]),el("span","chapter-position",(pos+1)+" of "+steps.length));strip.append(head);
- const dots=el("ol","chapter-dots");steps.forEach((step,i)=>{const li=el("li",i<pos?"earlier":"");const link=a(String(i+1),href(step[0]));link.dataset.label=step[1];link.setAttribute("aria-label","Chapter "+(i+1)+": "+step[1]);if(i===pos)link.setAttribute("aria-current","step");li.append(link);dots.append(li);});strip.append(dots);
- const intro=el("div","chapter-intro");const art=el("img","chapter-guide-art");art.src="adventurer-village.svg";art.alt="";art.width=48;art.height=37;intro.append(art,el("p","",steps[pos][2]));strip.append(intro);const context=el("details","chapter-strip-context");const summary=el("summary","","Chapter list");context.append(summary);
- const names=el("ol","chapter-name-list");steps.forEach((s,i)=>{const li=el("li");const link=a(s[1],href(s[0]));if(i===pos)link.setAttribute("aria-current","step");li.append(link);names.append(li);});context.append(names);strip.append(context);main.prepend(strip);
+ const strip=el("aside","chapter-top");strip.setAttribute("aria-label","Chapter introduction");colors(strip);
+ const head=el("div","chapter-top-head");head.append(el("p","",route.short+(route.id==="story"?"":" · WIP")+" · "+steps[pos][1]));
+ if(pos<steps.length-1){const link=a("Next →",href(steps[pos+1][0]),"chapter-top-next");link.setAttribute("aria-label","Next: "+steps[pos+1][1]);link.title=steps[pos+1][1];head.append(link);}strip.append(head);
+ const intro=el("div","chapter-intro");const art=el("img","chapter-guide-art");art.src="adventurer-village.svg";art.alt="";art.width=48;art.height=37;intro.append(art,el("p","",steps[pos][2]));strip.append(intro);main.prepend(strip);
 }
-const nav=el("nav","chapter-footer");nav.setAttribute("aria-label","Continue reading or switch paths");colors(nav);
+const nav=el("nav","journey-lane");nav.setAttribute("aria-label","Your storytelling path");colors(nav);
+const top=el("div","journey-lane-top");top.append(el("h2","journey-lane-title",route.short+(route.id==="story"?"":" (WIP)")+": your reading path"));nav.append(top);
+const list=el("ol","journey-steps");steps.forEach((step,i)=>{const li=el("li","journey-step");const link=a(step[1],href(step[0]));if(i===pos){link.setAttribute("aria-current","step");li.classList.add("current");}if(i<pos)li.classList.add("earlier");li.append(link);list.append(li);});nav.append(list);
 const controls=el("div","journey-controls");if(pos>0)controls.append(a("← "+steps[pos-1][1],href(steps[pos-1][0]),"journey-back"));
 if(pos<steps.length-1){const next=steps[Math.max(0,pos+1)];controls.append(a("Next: "+next[1]+" →",href(next[0]),"journey-next"));}
 if(controls.childElementCount){const advance=el("div","journey-advance");colors(advance);advance.setAttribute("aria-label","Previous and next chapters");advance.append(controls);nav.prepend(advance);}
