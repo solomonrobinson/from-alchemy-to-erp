@@ -45,7 +45,11 @@ const routes=[
         "The spreadsheet puzzle",
         "To calculate a plan, AI needs reliable data that can be matched to the inventory."
       ],
-      ["requirements","What I actually want","The goal sounds simple, but written business requirements and rules tell AI what a good answer really means."],
+      [
+        "requirements",
+        "What I actually want",
+        "The goal sounds simple, but written business requirements and rules tell AI what a good answer really means."
+      ],
       [
         "optimization",
         "A better plan",
@@ -97,6 +101,21 @@ const routes=[
     "desc": "Why do simple activities become complicated? When is engineering worth the investment, even if AI can solve today's problem?",
     "steps": [
       [
+        "executive",
+        "The boss has solved everything",
+        "One successful AI demonstration gives the executive a very different impression from his staff."
+      ],
+      [
+        "operations",
+        "The emergency meeting",
+        "The team must explain the invisible work of making a process reliable."
+      ],
+      [
+        "financeworkbook",
+        "The 50-step spreadsheet",
+        "What happens when a monthly process depends on one indispensable person?"
+      ],
+      [
         "enterprise",
         "The deceptively simple request",
         "Imagine asking for a reliable monthly number or a production plan. The first answer can be quick, yet hidden rules, exceptions and repeated decisions make the operation risky. What would justify investing in engineering rather than doing this by hand or asking AI each time?"
@@ -146,6 +165,11 @@ const routes=[
     "soft": "#f3dce8",
     "desc": "How much value is in your inventory? What could you earn, what should you acquire next, and what would you sacrifice?",
     "steps": [
+      [
+        "financeworkbook",
+        "The 50-step spreadsheet",
+        "What happens when a monthly process depends on one indispensable person?"
+      ],
       [
         "optimization",
         "Value in the inventory",
@@ -197,6 +221,21 @@ const routes=[
     "desc": "Learn how ERP systems support inventory, resource planning and production, and what happens when their underlying rules are wrong.",
     "steps": [
       [
+        "executive",
+        "The boss has solved everything",
+        "One successful AI demonstration gives the executive a very different impression from his staff."
+      ],
+      [
+        "operations",
+        "The emergency meeting",
+        "The team must explain the invisible work of making a process reliable."
+      ],
+      [
+        "financeworkbook",
+        "The 50-step spreadsheet",
+        "What happens when a monthly process depends on one indispensable person?"
+      ],
+      [
         "conclusion",
         "Open the black box",
         "An enterprise resource planning system connects records of inventory, production, purchases and other activities. It uses rules and shared data to calculate what is available, what should be made and what needs replacing. A wrong or forgotten rule can produce a perfectly consistent but wrong recommendation. This is why maintenance matters."
@@ -224,7 +263,7 @@ const routes=[
       [
         "enterprise",
         "When systems fail",
-        "Consider hypothetical cases of inconsistent reporting and exceptions; ask how you would detect and correct configuration or process drift."
+        "Consider inconsistent reporting and exceptions; ask how you would detect and correct configuration or process drift."
       ],
       [
         "game",
@@ -341,7 +380,7 @@ const routes=[
 ];
 const page=location.pathname.split("/").pop().replace(/\.html$/,"");
 const param=new URLSearchParams(location.search).get("route");
-const route=routes.find(r=>r.id===param)||routes[0];
+const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({executive:"business",operations:"erp",financeworkbook:"money"})[page])||routes[0];
 const main=document.querySelector("main");
 if(!main||page==="index"||!page)return;
 document.body.classList.toggle("story-route",route.id==="story");
