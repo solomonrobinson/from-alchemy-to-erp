@@ -16,10 +16,36 @@ const routes=[
         "I only wanted to make some potions. Start with a small, familiar problem: finding enough of an ingredient I use every day."
       ],
       [
-        "replenishment",
-        "Finding more",
-        "A little garlic is easy to find. What changes when I need much more?"
+        "cupboard",
+        "The uneven cupboard",
+        "Why do some ingredients disappear while others pile up?"
       ],
+      [
+        "guides",
+        "The popular recipes",
+        "The usual high-value recipes create a drain on a few occasionally acquired ingredients."
+      ],
+      [
+        "notebook",
+        "My recipe notebook",
+        "Knowing a few recipes helps, but keeping track of them and moving ingredients is still work."
+      ],
+      [
+        "storage",
+        "Several homes",
+        "More storage can make it harder to see what I have."
+      ],
+      [
+        "batch",
+        "When to make another batch",
+        "What should I sell, what should I keep for myself, and when is it worth making more?"
+      ],
+      [
+        "puzzles",
+        "The spreadsheet puzzle",
+        "To calculate a plan, AI needs reliable data that can be matched to the inventory."
+      ],
+      ["requirements","What I actually want","The goal sounds simple, but written business requirements and rules tell AI what a good answer really means."],
       [
         "optimization",
         "A better plan",
@@ -29,6 +55,16 @@ const routes=[
         "execution",
         "Making potions",
         "A recommendation is not yet a result. Follow what actually happened when I used the plan."
+      ],
+      [
+        "gathering",
+        "Three ways to gather",
+        "The effort to replace different ingredients changes over time."
+      ],
+      [
+        "replenishment",
+        "Draw the three stories",
+        "Only now look at a chart of the gathering examples."
       ],
       [
         "governance",
@@ -308,6 +344,7 @@ const param=new URLSearchParams(location.search).get("route");
 const route=routes.find(r=>r.id===param)||routes[0];
 const main=document.querySelector("main");
 if(!main||page==="index"||!page)return;
+document.body.classList.toggle("story-route",route.id==="story");
 const steps=route.steps;const pos=steps.findIndex(s=>s[0]===page);
 const href=(id)=>id+".html?route="+encodeURIComponent(route.id);
 function el(tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt)node.textContent=txt;return node;}
