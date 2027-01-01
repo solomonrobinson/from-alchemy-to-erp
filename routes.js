@@ -46,6 +46,11 @@ const routes=[
         "To calculate a plan, AI needs reliable data that can be matched to the inventory."
       ],
       [
+        "screens",
+        "Behind your screen",
+        "Discover how the same idea connects photographs and descriptions when you shop online."
+      ],
+      [
         "requirements",
         "What I actually want",
         "The goal sounds simple, but written business requirements and rules tell AI what a good answer really means."
@@ -109,6 +114,11 @@ const routes=[
         "operations",
         "The emergency meeting",
         "The team must explain the invisible work of making a process reliable."
+      ],
+      [
+        "screens",
+        "The work behind the screen",
+        "See the engineering work a customer normally never has to think about."
       ],
       [
         "financeworkbook",
