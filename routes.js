@@ -67,13 +67,13 @@ const routes=[
       ],
       [
         "gathering",
-        "Three ways to gather",
-        "The effort to replace different ingredients changes over time."
+        "Build the gathering chart",
+        "See how each ingredient and its business counterpart behave as play progresses."
       ],
       [
         "replenishment",
-        "Draw the three stories",
-        "Only now look at a chart of the gathering examples."
+        "Learn from the patterns",
+        "Use the completed chart to understand what our system needs to learn."
       ],
       [
         "governance",
@@ -395,6 +395,7 @@ const main=document.querySelector("main");
 if(!main||page==="index"||!page)return;
 document.body.classList.toggle("story-route",route.id==="story");
 if(page==="optimization"){const tech=route.id==="math"||route.id==="erp";document.body.classList.toggle("optimization-technical",tech);const details=document.querySelector(".optimization-analysis");if(details)details.open=tech;}
+if(page==="replenishment"&&(route.id==="math"||route.id==="erp")){const details=document.querySelector(".replenishment-details");if(details)details.open=true;}
 const steps=route.steps;const pos=steps.findIndex(s=>s[0]===page);
 const href=(id)=>id+".html?route="+encodeURIComponent(route.id);
 function el(tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt)node.textContent=txt;return node;}
