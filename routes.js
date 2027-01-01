@@ -236,19 +236,9 @@ const routes=[
     "desc": "Learn how ERP systems support inventory, resource planning and production, and what happens when their underlying rules are wrong.",
     "steps": [
       [
-        "executive",
-        "The boss has solved everything",
-        "One successful AI demonstration gives the executive a very different impression from his staff."
-      ],
-      [
-        "operations",
-        "The emergency meeting",
-        "The team must explain the invisible work of making a process reliable."
-      ],
-      [
-        "financeworkbook",
-        "The 50-step spreadsheet",
-        "What happens when a monthly process depends on one indispensable person?"
+        "operationsstart",
+        "How does this magical machine work?",
+        "You worked by hand until growth made the business harder to run. Now a new system is supposed to help."
       ],
       [
         "conclusion",
@@ -400,7 +390,7 @@ const routes=[
 ];
 const page=location.pathname.split("/").pop().replace(/\.html$/,"");
 const param=new URLSearchParams(location.search).get("route");
-const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({founder:"business",executive:"business",operations:"erp",financeworkbook:"money",financeburden:"money",engineers:"math"})[page])||routes[0];
+const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({founder:"business",executive:"business",operations:"erp",financeworkbook:"money",financeburden:"money",engineers:"math",operationsstart:"erp"})[page])||routes[0];
 const main=document.querySelector("main");
 if(!main||page==="index"||!page)return;
 document.body.classList.toggle("story-route",route.id==="story");
