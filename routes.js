@@ -106,9 +106,14 @@ const routes=[
     "desc": "Why do simple activities become complicated? When is engineering worth the investment, even if AI can solve today's problem?",
     "steps": [
       [
+        "founder",
+        "Why does it have to be so complicated?",
+        "You built a business on a vision. Why does running it now require so much machinery?"
+      ],
+      [
         "executive",
         "The boss has solved everything",
-        "One successful AI demonstration gives the executive a very different impression from his staff."
+        "Now look at the same kind of problem from the team's point of view, when a one-time solution looks like a permanent fix."
       ],
       [
         "operations",
@@ -390,7 +395,7 @@ const routes=[
 ];
 const page=location.pathname.split("/").pop().replace(/\.html$/,"");
 const param=new URLSearchParams(location.search).get("route");
-const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({executive:"business",operations:"erp",financeworkbook:"money"})[page])||routes[0];
+const route=routes.find(r=>r.id===param)||routes.find(r=>r.id===({founder:"business",executive:"business",operations:"erp",financeworkbook:"money"})[page])||routes[0];
 const main=document.querySelector("main");
 if(!main||page==="index"||!page)return;
 document.body.classList.toggle("story-route",route.id==="story");
@@ -404,9 +409,9 @@ const footerLink=document.querySelector('footer a[href="review.html"]');if(foote
 // Keep cross-links inside the selected journey. Data downloads and external links stay unchanged.
 for(const link of main.querySelectorAll("a[href]")){const url=link.getAttribute("href");if(/^[a-z]+\.html$/.test(url)&&url!=="index.html")link.href=href(url.replace(".html",""));}
 const colors=node=>{node.style.setProperty("--journey-color",route.color);node.style.setProperty("--journey-soft",route.soft);};
-if(pos>=0){const intro=el("aside","journey-context");colors(intro);intro.setAttribute("aria-label","Reading path context");intro.append(el("p","journey-kicker",route.short+" · "+(pos+1)+" of "+steps.length),el("h2","journey-heading",steps[pos][1]),el("p","journey-explanation",steps[pos][2]));main.prepend(intro);}
+if(pos>=0){const intro=el("aside","journey-context");colors(intro);intro.setAttribute("aria-label","Reading path context");intro.append(el("p","journey-kicker",route.short+(route.id==="story"?"":" · WIP")+" · "+(pos+1)+" of "+steps.length),el("h2","journey-heading",steps[pos][1]),el("p","journey-explanation",steps[pos][2]));main.prepend(intro);}
 const nav=el("nav","journey-lane");nav.setAttribute("aria-label","Your storytelling path");colors(nav);
-const top=el("div","journey-lane-top");top.append(el("h2","journey-lane-title",route.short+": your reading path"));nav.append(top);
+const top=el("div","journey-lane-top");top.append(el("h2","journey-lane-title",route.short+(route.id==="story"?"":" (WIP)")+": your reading path"));nav.append(top);
 const list=el("ol","journey-steps");steps.forEach((step,i)=>{const li=el("li","journey-step");const link=a(step[1],href(step[0]));if(i===pos){link.setAttribute("aria-current","step");li.classList.add("current");}if(i<pos)li.classList.add("earlier");li.append(link);list.append(li);});nav.append(list);
 const controls=el("div","journey-controls");if(pos>0)controls.append(a("← "+steps[pos-1][1],href(steps[pos-1][0]),"journey-back"));
 if(pos<steps.length-1){const next=steps[Math.max(0,pos+1)];controls.append(a("Next: "+next[1]+" →",href(next[0]),"journey-next"));}

@@ -19,3 +19,6 @@
 
 /* Nontechnical readers can choose the detail; operations and engineering see it directly. */
 .optimization-analysis{max-width:920px;margin:24px auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px}.optimization-analysis>summary{font-weight:700;color:var(--accent);cursor:pointer}.optimization-technical .optimization-basic{display:none}.optimization-technical .optimization-analysis{max-width:none;background:transparent;border:0;padding:0;margin:0}.optimization-technical .optimization-analysis>summary{display:none}.optimization-basic h1{color:var(--accent)}
+
+/* Unfinished audience journeys are marked without changing their colors. */
+.choice-wip{display:inline-block;vertical-align:middle;font-family:system-ui,sans-serif;font-size:11px;font-weight:700;line-height:1.2;letter-spacing:.04em;margin-left:5px;padding:3px 6px;border:1px solid currentColor;border-radius:5px;color:#5e554b;background:#fffdf7}
